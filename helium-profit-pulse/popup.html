@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helium Profit Pulse</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --alabaster: #F8FAFC;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --sky: #0284C7;
+      --sky-dark: #0369A1;
+      --sky-bg: #F0F9FF;
+      --sky-border: #BAE6FD;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --slate-bar: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 390px;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .brand-credit {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: #94A3B8;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .gift-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--emerald-dark);
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .main {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Hero Profit & Margin Card */
+    .hero-card {
+      background: var(--alabaster);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 13px;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .hero-card.status-good {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+
+    .hero-card.status-warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .hero-card.status-bad {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .profit-value {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-top: 2px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .margin-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .margin-pill .pill-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .margin-pill .pill-value {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .hero-card.status-good .margin-pill {
+      border-color: var(--emerald-border);
+    }
+    .hero-card.status-good .pill-value,
+    .hero-card.status-good .profit-value {
+      color: var(--emerald-dark);
+    }
+
+    .hero-card.status-warn .margin-pill {
+      border-color: var(--amber-border);
+    }
+    .hero-card.status-warn .pill-value,
+    .hero-card.status-warn .profit-value {
+      color: #B45309;
+    }
+
+    .hero-card.status-bad .margin-pill {
+      border-color: var(--rose-border);
+    }
+    .hero-card.status-bad .pill-value,
+    .hero-card.status-bad .profit-value {
+      color: #BE123C;
+    }
+
+    /* Secondary Metric Strip */
+    .secondary-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .secondary-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .secondary-box .sec-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .secondary-box .sec-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mini Cost Breakdown Bar */
+    .breakdown {
+      background: var(--alabaster);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .breakdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .breakdown-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .breakdown-total {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      display: flex;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #E2E8F0;
+      gap: 1px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 180ms ease;
+      min-width: 0;
+    }
+
+    .seg-product { background: var(--slate-bar); }
+    .seg-fees { background: var(--sky); }
+    .seg-ppc { background: var(--amber); }
+    .seg-returns { background: var(--rose); }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      margin-top: 7px;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .legend-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Compact 2-Column Input Grid */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field.span-2 {
+      grid-column: span 2;
+    }
+
+    .field label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix, .suffix {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .prefix { left: 9px; }
+    .suffix { right: 9px; }
+
+    .field input {
+      width: 100%;
+      height: 32px;
+      padding: 4px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .field input.has-prefix { padding-left: 20px; }
+    .field input.has-suffix { padding-right: 22px; }
+
+    .field input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.14);
+    }
+
+    /* Hide number spinners for clean look */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Actions */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-secondary {
+      background: var(--alabaster);
+      color: var(--ink);
+      border-color: var(--line);
+      padding: 0 14px;
+    }
+    .btn-secondary:hover {
+      background: #F1F5F9;
+      border-color: var(--line-strong);
+    }
+
+    .btn-telegram {
+      width: 100%;
+      background: var(--sky);
+      color: #FFFFFF;
+      height: 34px;
+      border-radius: 8px;
+    }
+    .btn-telegram:hover {
+      background: var(--sky-dark);
+    }
+
+    /* Footer / Brand Reference */
+    .footer {
+      padding: 10px 14px 12px;
+      background: var(--alabaster);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .disclaimer {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .brand-ref {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .brand-ref-link {
+      color: var(--emerald-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .brand-ref-link:hover {
+      text-decoration: underline;
+    }
+
+    .credit {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+        <rect x="6" y="6" width="28" height="28" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+        <path d="M9.5 21.5h4.2l2.3-6.5 3.6 11.5 3.1-8 2.2 3h5.6" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="29.5" cy="12" r="2.5" fill="#0284C7" />
+      </svg>
+      <div>
+        <div class="brand-title">Helium Profit Pulse</div>
+        <div class="brand-sub">Amazon FBA Unit Calculator</div>
+        <div class="brand-credit">Developed by Abdullah Bashir</div>
+      </div>
+    </div>
+    <span class="gift-badge">Free FBA Gift</span>
+  </header>
+
+  <main class="main">
+    <!-- Hero Profit & Margin Card -->
+    <section id="hero-card" class="hero-card status-good" aria-live="polite">
+      <div class="hero-top">
+        <div>
+          <div class="metric-label">Net Profit / Unit</div>
+          <div id="out-profit" class="profit-value">$8.59</div>
+        </div>
+        <div class="margin-pill">
+          <span class="pill-label">Profit Margin</span>
+          <span id="out-margin" class="pill-value">28.6%</span>
+        </div>
+      </div>
+
+      <div class="secondary-strip">
+        <div class="secondary-box">
+          <span class="sec-label">ROI</span>
+          <span id="out-roi" class="sec-value">101.1%</span>
+        </div>
+        <div class="secondary-box">
+          <span class="sec-label">Break-Even</span>
+          <span id="out-breakeven" class="sec-value">$19.88</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Cost Breakdown Bar -->
+    <section class="breakdown" aria-label="Cost breakdown">
+      <div class="breakdown-head">
+        <span class="breakdown-title">Cost Breakdown</span>
+        <span id="out-total-cost" class="breakdown-total">Total: $21.40</span>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div id="seg-product" class="bar-seg seg-product" style="width: 40%;"></div>
+        <div id="seg-fees" class="bar-seg seg-fees" style="width: 46%;"></div>
+        <div id="seg-ppc" class="bar-seg seg-ppc" style="width: 14%;"></div>
+        <div id="seg-returns" class="bar-seg seg-returns" style="width: 0%;"></div>
+      </div>
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot seg-product"></span>COGS + Ship</span>
+          <span id="leg-product" class="legend-val">$8.50</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot seg-fees"></span>Ref + FBA</span>
+          <span id="leg-fees" class="legend-val">$9.90</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot seg-ppc"></span>PPC / Ads</span>
+          <span id="leg-ppc" class="legend-val">$3.00</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot seg-returns"></span>Returns</span>
+          <span id="leg-returns" class="legend-val">$0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact 2-Column Inputs -->
+    <section class="inputs-grid" aria-label="Unit economics inputs">
+      <div class="field">
+        <label for="sellingPrice">Selling Price ($)</label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input id="sellingPrice" class="has-prefix" type="number" step="0.01" min="0" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cogs">Sourcing / COGS ($)</label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input id="cogs" class="has-prefix" type="number" step="0.01" min="0" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="shipping">Inbound Shipping &amp; Prep ($)</label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input id="shipping" class="has-prefix" type="number" step="0.01" min="0" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="referralFeePct">Amazon Referral Fee (%)</label>
+        <div class="input-wrap">
+          <input id="referralFeePct" class="has-suffix" type="number" step="0.1" min="0" max="99" inputmode="decimal" />
+          <span class="suffix">%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fbaFee">FBA Fulfillment Fee ($)</label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input id="fbaFee" class="has-prefix" type="number" step="0.01" min="0" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ppc">PPC / Ads Cost per Unit ($)</label>
+        <div class="input-wrap">
+          <span class="prefix">$</span>
+          <input id="ppc" class="has-prefix" type="number" step="0.01" min="0" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="field span-2">
+        <label for="returnsPct">Returns / Damage Buffer (%)</label>
+        <div class="input-wrap">
+          <input id="returnsPct" class="has-suffix" type="number" step="0.1" min="0" max="99" inputmode="decimal" />
+          <span class="suffix">%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button id="copy-btn" type="button" class="btn btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+        </svg>
+        <span id="copy-label">Copy Summary</span>
+      </button>
+      <button id="reset-btn" type="button" class="btn btn-secondary">Reset</button>
+    </div>
+  </main>
+
+  <!-- Footer / Brand Reference -->
+  <footer class="footer">
+    <p class="disclaimer">
+      Formula-based estimate; verify exact category &amp; size-tier fees before ordering.
+    </p>
+
+    <div class="brand-ref">
+      <span>Part of</span>
+      <a href="https://amazon-helium-tool.vercel.app/" target="_blank" rel="noopener noreferrer" class="brand-ref-link">Amazon Helium Tool</a>
+    </div>
+
+    <a href="https://t.me/Amazon_helium10" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.94 4.34c.26-1.08-.77-1.97-1.8-1.58L2.76 9.48c-1.18.46-1.15 2.13.05 2.54l4.46 1.52 1.72 5.36c.33 1.04 1.62 1.32 2.34.5l2.53-2.9 4.53 3.33c.84.62 2.04.17 2.28-.85l3.27-14.64zM9.42 13.03l8.67-5.46c.22-.14.44.16.25.33l-7.14 6.53-.34 3.4-1.44-4.8z"/>
+      </svg>
+      <span>Join on Telegram (@Amazon_helium10)</span>
+    </a>
+
+    <p class="credit">Developed by Abdullah Bashir • Pakistan</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
