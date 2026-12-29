@@ -193,6 +193,7 @@
       <!-- Desktop Navigation -->
       <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
         <a href="#pricing" class="hover:text-ink transition-colors">Plans</a>
+        <a href="#free-gift" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Free Gift</a>
         <a href="#how-it-works" class="hover:text-ink transition-colors">How It Works</a>
         <a href="#rules" class="hover:text-ink transition-colors">Rules</a>
         <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
@@ -234,6 +235,7 @@
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 shadow-soft">
       <nav class="flex flex-col space-y-1 text-sm font-medium text-slate-700">
         <a href="#pricing" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-alabaster">Plans</a>
+        <a href="#free-gift" class="mobile-nav-link px-3 py-2.5 rounded-lg text-emerald-700 font-semibold hover:bg-emerald-50">Free Gift</a>
         <a href="#how-it-works" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-alabaster">How It Works</a>
         <a href="#rules" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-alabaster">Rules</a>
         <a href="#faq" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-alabaster">FAQ</a>
@@ -241,6 +243,29 @@
       </nav>
     </div>
   </header>
+
+  <!-- Seat & Support Status Strip -->
+  <div class="bg-alabaster border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-1.5 text-[11.5px] text-slate-600">
+      <div class="inline-flex items-center gap-2 font-semibold text-ink">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>
+        <span>12/15 Seats Active</span>
+      </div>
+      <div class="inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+        </svg>
+        <span>PKT Support: <strong class="font-semibold text-ink">10 AM – 11 PM PKT</strong></span>
+      </div>
+      <div class="inline-flex items-center gap-1.5 text-slate-500">
+        <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>Zero-Hype Policy — no fake countdown timers</span>
+      </div>
+    </div>
+  </div>
 
   <main id="top">
     <!-- 2. Hero Section -->
@@ -723,7 +748,7 @@
                   Helium Profit Pulse (Free Chrome Extension)
                 </h2>
               </div>
-              <div>
+              <div class="flex flex-wrap items-center gap-3">
                 <a
                   href="./helium-profit-pulse.zip"
                   download
@@ -734,7 +759,21 @@
                   </svg>
                   <span>Download Extension ZIP</span>
                 </a>
+                <button
+                  type="button"
+                  data-open-modal="modal-preview-ext"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-ink bg-white border border-emerald-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                >
+                  <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span>Preview Extension UI</span>
+                </button>
               </div>
+              <p class="text-xs text-slate-600 leading-relaxed pt-1">
+                <strong class="font-semibold text-ink">Before You Pay:</strong> If any verified downtime occurs, replacement or session restoration is handled directly via <a href="https://t.me/Amazon_helium10" target="_blank" rel="noopener noreferrer" class="font-medium text-sky-700 underline underline-offset-2 hover:text-sky-800">Telegram</a>—no hidden charges or auto-billing.
+              </p>
             </div>
 
             <!-- Right: Short 3-Line Install Guide -->
@@ -1600,6 +1639,101 @@
   </footer>
 
   <!-- ================= MODALS ================= -->
+
+  <!-- Modal: Preview Extension UI -->
+  <div id="modal-preview-ext" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-preview-ext-title" data-open="false">
+    <div class="modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-white border border-slate-200 rounded-2xl shadow-card">
+      <div class="sticky top-0 z-10 px-5 sm:px-6 py-4 bg-alabaster border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-8 h-8 shrink-0" aria-hidden="true"><use href="#brand-badge" /></svg>
+          <div class="min-w-0">
+            <h3 id="modal-preview-ext-title" class="text-sm sm:text-base font-bold text-ink truncate">Helium Profit Pulse — UI Preview</h3>
+            <p class="text-[11px] text-slate-500">Lightweight Chrome Extension (Manifest V3)</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:bg-slate-200/70 hover:text-ink transition-colors shrink-0" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div class="grid sm:grid-cols-3 gap-4">
+          <!-- Preview Card 1: Auto Price Detect -->
+          <div class="flex flex-col bg-alabaster border border-slate-200 rounded-xl p-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 text-sky-600 mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" />
+              </svg>
+            </span>
+            <h4 class="text-sm font-bold text-ink">Auto Price Detect on Amazon</h4>
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed flex-1">
+              Reads the active Amazon product price directly into the Selling Price ($) box—and silently falls back to manual entry on other tabs.
+            </p>
+            <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between text-[11px]">
+              <span class="text-slate-500">Detected</span>
+              <span class="font-bold text-emerald-700">$29.99</span>
+            </div>
+          </div>
+
+          <!-- Preview Card 2: Profit/Margin/ROI Breakdown -->
+          <div class="flex flex-col bg-alabaster border border-slate-200 rounded-xl p-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-4M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <h4 class="text-sm font-bold text-ink">Profit / Margin / ROI Breakdown</h4>
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed flex-1">
+              Shows live Net Profit, color-coded Margin badge, ROI, Break-Even price, and a segmented cost bar covering COGS, Fees, PPC &amp; Returns.
+            </p>
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-semibold">
+                <span class="text-emerald-700">$8.59 profit</span>
+                <span class="text-slate-600">28.6% margin</span>
+              </div>
+              <div class="flex h-2 w-full rounded-full overflow-hidden gap-px bg-slate-200" aria-hidden="true">
+                <span class="h-full bg-slate-700" style="width:40%"></span>
+                <span class="h-full bg-sky-600" style="width:46%"></span>
+                <span class="h-full bg-amber-500" style="width:14%"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview Card 3: 3-Step Pin Guide -->
+          <div class="flex flex-col bg-alabaster border border-slate-200 rounded-xl p-4">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-slate-200 text-ink mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <h4 class="text-sm font-bold text-ink">3-Step Pin Guide</h4>
+            <ol class="mt-1.5 space-y-1.5 text-xs text-slate-600 leading-snug flex-1">
+              <li><strong class="text-ink">1.</strong> Extract the ZIP folder.</li>
+              <li><strong class="text-ink">2.</strong> Open <code class="px-1 bg-white border border-slate-200 rounded font-mono text-[10.5px]">chrome://extensions</code> → Developer mode → Load unpacked.</li>
+              <li><strong class="text-ink">3.</strong> Click the puzzle icon to Pin it.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p class="text-[11px] text-slate-500">Static preview only—runs locally inside Chrome once installed.</p>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" data-close-modal class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-alabaster border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors">Close</button>
+            <a
+              href="./helium-profit-pulse.zip"
+              download
+              class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+              </svg>
+              <span>Download ZIP</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal 1: Plan Confirmation Popup Modal -->
   <div id="modal-plan" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-plan-title" data-open="false">
