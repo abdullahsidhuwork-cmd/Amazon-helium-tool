@@ -105,6 +105,31 @@
       pointer-events: none;
       transition: opacity 180ms ease;
     }
+
+    /* Single-Slide Research Showcase */
+    .showcase-stage {
+      position: relative;
+      display: grid;
+    }
+    .showcase-slide {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateX(12px);
+      pointer-events: none;
+      transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .showcase-slide.is-active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .showcase-slide {
+        transition: none;
+        transform: none;
+      }
+    }
     .modal-backdrop[data-open="true"] {
       opacity: 1;
       pointer-events: auto;
@@ -266,6 +291,287 @@
       </div>
     </div>
   </div>
+
+  <!-- Light-Themed 2-Column Split Showcase (Right Below Header) -->
+  <section id="workflow-showcase" aria-label="Helium workflow previews and quick summary" class="bg-alabaster border-b border-slate-200 py-7 sm:py-9 overflow-x-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left Column: Single-Slide Light-Themed Showcase -->
+        <div class="lg:col-span-7 flex flex-col bg-white border border-slate-200 rounded-2xl shadow-soft overflow-hidden">
+          <!-- Top Bar -->
+          <div class="px-5 py-3 bg-alabaster border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10.5px] font-semibold uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+                Workflow Preview
+              </span>
+              <span class="text-xs font-medium text-slate-500">Xray • Cerebro • Black Box</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-medium text-slate-500">Illustrative UI preview</span>
+              <div class="inline-flex items-center gap-1">
+                <button type="button" id="showcase-prev" aria-label="Previous slide" class="w-7 h-7 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button type="button" id="showcase-next" aria-label="Next slide" class="w-7 h-7 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single Visible Light Slide Stage -->
+          <div class="showcase-stage p-5 sm:p-6 flex-1 items-center">
+
+            <!-- Slide 1: Xray — Revenue & Unit Snapshot -->
+            <div class="showcase-slide is-active space-y-4" role="group" aria-roledescription="slide" aria-label="1 of 6: Xray Revenue and Unit Snapshot">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Xray • 1 / 6</span>
+                  <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-ink tracking-tight">Revenue &amp; Unit Snapshot</h2>
+                </div>
+                <span class="sm:hidden text-[10px] px-2 py-0.5 rounded-full bg-alabaster border border-slate-200 text-slate-500">Illustrative UI preview</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Scan page-one demand in seconds—review estimated monthly revenue, average selling price, and unit velocity together.</p>
+              <div class="bg-alabaster border border-slate-200 rounded-xl p-4 space-y-3">
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                  <div class="rounded-lg bg-white border border-slate-200 p-2.5">
+                    <div class="text-[9.5px] text-slate-500 uppercase font-semibold">Est. Revenue</div>
+                    <div class="text-sm sm:text-base font-bold text-emerald-700 mt-0.5">$38,420</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200 p-2.5">
+                    <div class="text-[9.5px] text-slate-500 uppercase font-semibold">Avg. Units</div>
+                    <div class="text-sm sm:text-base font-bold text-ink mt-0.5">1,284/mo</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200 p-2.5">
+                    <div class="text-[9.5px] text-slate-500 uppercase font-semibold">Avg. Price</div>
+                    <div class="text-sm sm:text-base font-bold text-indigo-600 mt-0.5">$29.92</div>
+                  </div>
+                </div>
+                <svg class="w-full h-14" viewBox="0 0 420 56" fill="none" aria-hidden="true">
+                  <path d="M8 46 L68 38 L128 41 L188 26 L248 30 L308 17 L368 20 L412 8" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8 46 L68 38 L128 41 L188 26 L248 30 L308 17 L368 20 L412 8 L412 52 L8 52 Z" fill="rgba(5,150,105,0.10)" />
+                  <circle cx="412" cy="8" r="3.5" fill="#059669" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Slide 2: Xray — BSR & Fee Breakdown -->
+            <div class="showcase-slide space-y-4" role="group" aria-roledescription="slide" aria-label="2 of 6: Xray BSR and Fee Breakdown">
+              <div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-[10px] font-bold uppercase tracking-wider">Xray • 2 / 6</span>
+                <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-ink tracking-tight">BSR &amp; Fee Breakdown</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Spot stable Best Sellers Rank momentum alongside referral and FBA fee share before committing to a supplier quote.</p>
+              <div class="bg-alabaster border border-slate-200 rounded-xl p-4 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium text-slate-700">Rank Momentum: <strong class="text-sky-700">#2,140</strong></span>
+                  <span class="font-bold text-emerald-700">Net Margin ~28.6%</span>
+                </div>
+                <div class="flex h-3.5 w-full rounded-full overflow-hidden gap-0.5 bg-slate-200">
+                  <span class="h-full bg-slate-600" style="width:28%"></span>
+                  <span class="h-full bg-sky-600" style="width:33%"></span>
+                  <span class="h-full bg-amber-500" style="width:10%"></span>
+                  <span class="h-full bg-emerald-600" style="width:29%"></span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-[10.5px] text-slate-600">
+                  <span><strong class="text-ink">28%</strong> COGS</span>
+                  <span><strong class="text-sky-700">33%</strong> FBA/Ref</span>
+                  <span><strong class="text-amber-700">10%</strong> PPC</span>
+                  <span><strong class="text-emerald-700">29%</strong> Margin</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Cerebro — Keyword IQ & Search Volume -->
+            <div class="showcase-slide space-y-4" role="group" aria-roledescription="slide" aria-label="3 of 6: Cerebro Keyword IQ and Search Volume">
+              <div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-bold uppercase tracking-wider">Cerebro • 3 / 6</span>
+                <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-ink tracking-tight">Keyword IQ &amp; Search Volume</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Reverse-ASIN search uncovers high-intent terms, Cerebro IQ scores, and competing product counts cleanly.</p>
+              <div class="bg-alabaster border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="grid grid-cols-12 text-[10px] font-semibold uppercase tracking-wider text-slate-500 pb-1.5 border-b border-slate-200">
+                  <span class="col-span-6">Keyword Phrase</span>
+                  <span class="col-span-3 text-right">Search Vol</span>
+                  <span class="col-span-3 text-right">IQ Score</span>
+                </div>
+                <div class="grid grid-cols-12 text-xs py-1.5 border-b border-slate-200/70">
+                  <span class="col-span-6 text-ink font-medium truncate">silicone lid organizer</span>
+                  <span class="col-span-3 text-right font-semibold text-ink">18,600</span>
+                  <span class="col-span-3 text-right font-bold text-emerald-700">1,420</span>
+                </div>
+                <div class="grid grid-cols-12 text-xs py-1.5 border-b border-slate-200/70">
+                  <span class="col-span-6 text-ink font-medium truncate">cabinet tray divider</span>
+                  <span class="col-span-3 text-right font-semibold text-ink">9,450</span>
+                  <span class="col-span-3 text-right font-bold text-sky-700">980</span>
+                </div>
+                <div class="grid grid-cols-12 text-xs py-1.5">
+                  <span class="col-span-6 text-ink font-medium truncate">compact kitchen rack</span>
+                  <span class="col-span-3 text-right font-semibold text-ink">14,200</span>
+                  <span class="col-span-3 text-right font-bold text-indigo-700">1,190</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Cerebro — Competitor Rank Matrix -->
+            <div class="showcase-slide space-y-4" role="group" aria-roledescription="slide" aria-label="4 of 6: Cerebro Competitor Rank Matrix">
+              <div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-bold uppercase tracking-wider">Cerebro • 4 / 6</span>
+                <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-ink tracking-tight">Competitor Rank Matrix</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Compare organic ranking overlap across top ASINs to pinpoint the exact keywords where rivals stay weak.</p>
+              <div class="bg-alabaster border border-slate-200 rounded-xl p-4 space-y-3">
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-700 font-medium">Top 10 Organic Overlap</span><span class="font-bold text-indigo-700">78%</span></div>
+                  <div class="h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:78%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-700 font-medium">Ranking Competitors (≤ #15)</span><span class="font-bold text-emerald-700">4 / 10</span></div>
+                  <div class="h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width:40%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-700 font-medium">Title Density Gaps</span><span class="font-bold text-sky-700">62%</span></div>
+                  <div class="h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width:62%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5: Black Box — Niche Filter & Price/Review Gate -->
+            <div class="showcase-slide space-y-4" role="group" aria-roledescription="slide" aria-label="5 of 6: Black Box Niche Filter and Price Review Gate">
+              <div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Black Box • 5 / 6</span>
+                <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-ink tracking-tight">Niche Filter &amp; Price/Review Gate</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Narrow down millions of products using crisp monthly revenue, price floor, and maximum review filters.</p>
+              <div class="bg-alabaster border border-slate-200 rounded-xl p-4 grid sm:grid-cols-3 gap-2.5">
+                <div class="rounded-lg bg-white border border-slate-200 p-3">
+                  <div class="text-[9.5px] text-slate-500 uppercase font-semibold">Monthly Revenue</div>
+                  <div class="text-sm font-bold text-emerald-700 mt-1">$8,000+</div>
+                </div>
+                <div class="rounded-lg bg-white border border-slate-200 p-3">
+                  <div class="text-[9.5px] text-slate-500 uppercase font-semibold">Price Gate</div>
+                  <div class="text-sm font-bold text-ink mt-1">$18 – $45</div>
+                </div>
+                <div class="rounded-lg bg-white border border-slate-200 p-3">
+                  <div class="text-[9.5px] text-slate-500 uppercase font-semibold">Max Reviews</div>
+                  <div class="text-sm font-bold text-indigo-700 mt-1">≤ 250</div>
+                </div>
+                <div class="sm:col-span-3 flex items-center justify-between pt-1 text-[11px] text-slate-600">
+                  <span>Fulfillment: <strong class="text-ink">FBA</strong> • Weight: <strong class="text-ink">&lt; 2 lb</strong></span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">47 matches</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 6: Black Box — Low-Competition Opportunity Scan -->
+            <div class="showcase-slide space-y-4" role="group" aria-roledescription="slide" aria-label="6 of 6: Black Box Low-Competition Opportunity Scan">
+              <div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Black Box • 6 / 6</span>
+                <h2 class="mt-1.5 text-lg sm:text-xl font-bold text-ink tracking-tight">Low-Competition Opportunity Scan</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Spot underserved niches with strong search momentum, steady pricing, and room to stand out with better visuals.</p>
+              <div class="bg-alabaster border border-slate-200 rounded-xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-700 font-medium">Competition vs Demand Quadrant</span>
+                  <span class="text-emerald-700 font-bold">High Opportunity</span>
+                </div>
+                <svg class="w-full h-20" viewBox="0 0 420 76" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="412" height="68" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+                  <line x1="210" y1="4" x2="210" y2="72" stroke="#E2E8F0" stroke-dasharray="4 4" />
+                  <line x1="4" y1="38" x2="416" y2="38" stroke="#E2E8F0" stroke-dasharray="4 4" />
+                  <rect x="210" y="4" width="206" height="34" fill="rgba(5,150,105,0.08)" />
+                  <circle cx="272" cy="21" r="5" fill="#059669" />
+                  <circle cx="328" cy="17" r="6.5" fill="#4F46E5" />
+                  <circle cx="366" cy="27" r="4.5" fill="#059669" />
+                  <circle cx="118" cy="52" r="4" fill="#94A3B8" />
+                  <circle cx="164" cy="46" r="4.5" fill="#64748B" />
+                  <text x="220" y="19" fill="#047857" font-size="9.5" font-family="sans-serif" font-weight="600">Target Zone</text>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Dot Indicators Footer -->
+          <div class="px-5 py-3 bg-alabaster border-t border-slate-200 flex items-center justify-between gap-3">
+            <div id="showcase-dots" class="flex items-center gap-1.5" role="tablist" aria-label="Choose workflow slide">
+              <button type="button" role="tab" data-slide-dot="0" aria-selected="true" aria-label="Slide 1" class="showcase-dot h-2 w-6 rounded-full bg-emerald-600 transition-all"></button>
+              <button type="button" role="tab" data-slide-dot="1" aria-selected="false" aria-label="Slide 2" class="showcase-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all"></button>
+              <button type="button" role="tab" data-slide-dot="2" aria-selected="false" aria-label="Slide 3" class="showcase-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all"></button>
+              <button type="button" role="tab" data-slide-dot="3" aria-selected="false" aria-label="Slide 4" class="showcase-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all"></button>
+              <button type="button" role="tab" data-slide-dot="4" aria-selected="false" aria-label="Slide 5" class="showcase-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all"></button>
+              <button type="button" role="tab" data-slide-dot="5" aria-selected="false" aria-label="Slide 6" class="showcase-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all"></button>
+            </div>
+            <span id="showcase-status" class="text-[10.5px] font-medium text-slate-500">Hover or focus to pause</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Concise Value, Compact Pricing & Primary Telegram CTA -->
+        <aside class="lg:col-span-5 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl shadow-soft p-5 sm:p-6 gap-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+                24/7 PKT Support
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-semibold">
+                Zero Passwords
+              </span>
+            </div>
+
+            <div>
+              <h2 class="text-lg font-bold text-ink tracking-tight leading-snug">Quick Access &amp; PKR Plans</h2>
+              <p class="mt-1.5 text-xs sm:text-[13px] font-medium text-slate-700 leading-relaxed">
+                Strictly limited to 20 seats per month — book your slot early before it fills.
+              </p>
+            </div>
+
+            <!-- Compact Pricing Overview -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-alabaster border border-slate-200 p-3">
+                <div class="text-[11px] font-medium text-slate-500">1-Day</div>
+                <div class="text-base font-bold text-ink mt-0.5">PKR 250</div>
+              </div>
+              <div class="rounded-xl bg-alabaster border border-slate-200 p-3">
+                <div class="text-[11px] font-medium text-slate-500">7-Day</div>
+                <div class="text-base font-bold text-ink mt-0.5">PKR 750</div>
+              </div>
+              <div class="rounded-xl bg-alabaster border border-slate-200 p-3">
+                <div class="text-[11px] font-medium text-slate-500">14-Day</div>
+                <div class="text-base font-bold text-ink mt-0.5">PKR 950</div>
+              </div>
+              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-semibold text-emerald-700">30-Day</span>
+                  <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white">Best</span>
+                </div>
+                <div class="text-base font-bold text-ink mt-0.5">PKR 1,150</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-slate-200/80">
+            <a
+              href="https://t.me/Amazon_helium10"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+            >
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#icon-telegram" /></svg>
+              <span>Order on Telegram</span>
+            </a>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 px-0.5">
+              <span>No auto-billing • Free extension</span>
+              <a href="#pricing" class="font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-2">Full Plans ↓</a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
 
   <main id="top">
     <!-- 2. Hero Section -->
@@ -718,8 +1024,13 @@
           <div class="grid lg:grid-cols-12 gap-6 items-center">
             <!-- Left: Logo, Title & Download Button -->
             <div class="lg:col-span-6 space-y-4">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-emerald-700 text-[11px] font-semibold uppercase tracking-wide">
-                Free Gift for Buyers
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-emerald-700 text-[11px] font-semibold uppercase tracking-wide">
+                  Free Gift for Buyers
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-[11px] font-semibold tracking-wide">
+                  v1.1 • 2027 Ready
+                </span>
               </div>
               <div class="flex items-center gap-3.5">
                 <svg class="w-11 h-11 shrink-0" aria-hidden="true"><use href="#brand-badge" /></svg>
@@ -1393,7 +1704,6 @@
         <!-- Footer Navigation Links -->
         <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
           <a href="#pricing" class="hover:text-ink transition-colors">Plans</a>
-          <a href="#free-gift" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Free Gift</a>
           <a href="#how-it-works" class="hover:text-ink transition-colors">How It Works</a>
           <a href="#rules" class="hover:text-ink transition-colors">Rules</a>
           <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
@@ -2041,6 +2351,83 @@
       }
 
       renderReviews();
+
+      // ----- Single-Slide Auto-Advancing Showcase -----
+      const showcaseEl = document.getElementById('workflow-showcase');
+      const slides = Array.from(document.querySelectorAll('.showcase-slide'));
+      const dots = Array.from(document.querySelectorAll('.showcase-dot'));
+      const prevBtn = document.getElementById('showcase-prev');
+      const nextBtn = document.getElementById('showcase-next');
+      const statusEl = document.getElementById('showcase-status');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (showcaseEl && slides.length > 0) {
+        let idx = 0;
+        let timer = null;
+        let paused = false;
+
+        function showSlide(nextIdx) {
+          idx = (nextIdx + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          dots.forEach((d, i) => {
+            const active = i === idx;
+            d.setAttribute('aria-selected', String(active));
+            d.classList.toggle('w-6', active);
+            d.classList.toggle('bg-emerald-600', active);
+            d.classList.toggle('w-2', !active);
+            d.classList.toggle('bg-slate-300', !active);
+          });
+        }
+
+        function stopAuto() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        function startAuto() {
+          if (prefersReduced || paused) return;
+          stopAuto();
+          timer = setInterval(() => showSlide(idx + 1), 3800);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { showSlide(idx - 1); startAuto(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { showSlide(idx + 1); startAuto(); });
+        dots.forEach((d) => {
+          d.addEventListener('click', () => {
+            const target = parseInt(d.getAttribute('data-slide-dot') || '0', 10);
+            showSlide(target);
+            startAuto();
+          });
+        });
+
+        showcaseEl.addEventListener('mouseenter', () => {
+          paused = true;
+          stopAuto();
+          if (statusEl) statusEl.textContent = 'Paused';
+        });
+        showcaseEl.addEventListener('mouseleave', () => {
+          paused = false;
+          if (statusEl) statusEl.textContent = 'Hover or focus to pause';
+          startAuto();
+        });
+        showcaseEl.addEventListener('focusin', () => {
+          paused = true;
+          stopAuto();
+          if (statusEl) statusEl.textContent = 'Paused';
+        });
+        showcaseEl.addEventListener('focusout', () => {
+          paused = false;
+          if (statusEl) statusEl.textContent = 'Hover or focus to pause';
+          startAuto();
+        });
+
+        if (prefersReduced && statusEl) {
+          statusEl.textContent = 'Manual slide navigation';
+        }
+        startAuto();
+      }
 
       // ----- Smooth Scroll-Reveal Animations -----
       const revealEls = document.querySelectorAll('.reveal');
