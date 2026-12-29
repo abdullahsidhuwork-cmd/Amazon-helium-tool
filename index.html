@@ -201,20 +201,6 @@
 
       <!-- Header Actions -->
       <div class="flex items-center gap-2.5">
-        <button
-          type="button"
-          data-open-modal="modal-google"
-          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-alabaster hover:border-slate-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          <span>Google Sign-In</span>
-        </button>
-
         <a
           href="https://t.me/Amazon_helium10"
           target="_blank"
@@ -253,21 +239,6 @@
         <a href="#faq" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-alabaster">FAQ</a>
         <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-alabaster">About</a>
       </nav>
-      <div class="mt-3 pt-3 border-t border-slate-200 sm:hidden">
-        <button
-          type="button"
-          data-open-modal="modal-google"
-          class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 text-sm font-medium text-slate-700 bg-alabaster border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          <span>Google Sign-In</span>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -1556,6 +1527,16 @@
           </a>
         </div>
 
+        <!-- Footer Navigation Links -->
+        <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
+          <a href="#pricing" class="hover:text-ink transition-colors">Plans</a>
+          <a href="#free-gift" class="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Free Gift</a>
+          <a href="#how-it-works" class="hover:text-ink transition-colors">How It Works</a>
+          <a href="#rules" class="hover:text-ink transition-colors">Rules</a>
+          <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
+          <a href="#about" class="hover:text-ink transition-colors">About</a>
+        </nav>
+
         <!-- Telegram Actions & Legal Links -->
         <div class="flex flex-wrap items-center gap-3">
           <a
@@ -1620,69 +1601,7 @@
 
   <!-- ================= MODALS ================= -->
 
-  <!-- Modal 1: Google Sign-In Modal -->
-  <div id="modal-google" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-google-title" data-open="false">
-    <div class="modal-panel relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-card overflow-hidden">
-      <div class="px-6 py-4 bg-alabaster border-b border-slate-200 flex items-center justify-between">
-        <h3 id="modal-google-title" class="text-base font-bold text-ink">Google Sign-In</h3>
-        <button type="button" data-close-modal class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-500 hover:bg-slate-200/70 hover:text-ink transition-colors" aria-label="Close modal">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-
-      <div class="p-6 space-y-5">
-        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200">
-          <svg class="w-5 h-5 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <p class="text-xs text-sky-950 leading-relaxed">
-            <strong>Manual Activation Notice:</strong> Signing in does not automatically provision access. All Helium 10 shared access slots are verified and activated manually on Telegram.
-          </p>
-        </div>
-
-        <form id="google-signin-form" class="space-y-3">
-          <label for="google-email-input" class="block text-xs font-semibold text-slate-700">Your Google Email (Optional preview)</label>
-          <input
-            id="google-email-input"
-            type="email"
-            placeholder="you@gmail.com"
-            class="w-full px-3.5 py-2.5 text-sm text-ink bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-600 focus:border-sky-600"
-          />
-          <button
-            type="submit"
-            class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-ink bg-white border border-slate-300 rounded-xl hover:bg-alabaster transition-colors shadow-xs"
-          >
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-            </svg>
-            <span>Continue with Google</span>
-          </button>
-        </form>
-
-        <div id="google-signin-feedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-          Got it! Because slots are limited to 15 active users, please complete activation manually on Telegram using the button below.
-        </div>
-
-        <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
-          <span class="text-xs text-slate-500">Ready to activate now?</span>
-          <a
-            href="https://t.me/Amazon_helium10?text=Hi%2C%20I%20want%20to%20activate%20Helium%2010%20Shared%20Access."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition-colors"
-          >
-            <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-telegram" /></svg>
-            <span>Go to Telegram</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: Plan Confirmation Popup Modal -->
+  <!-- Modal 1: Plan Confirmation Popup Modal -->
   <div id="modal-plan" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-plan-title" data-open="false">
     <div class="modal-panel relative w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-card overflow-hidden">
       <div class="px-6 py-4 bg-alabaster border-b border-slate-200 flex items-center justify-between">
@@ -1754,7 +1673,7 @@
       </div>
       <div class="p-6 space-y-3 text-sm text-slate-600 leading-relaxed">
         <p>Amazon Helium Tool does not store payment card numbers, collect unnecessary personal profiles, or sell user data to third parties.</p>
-        <p>This landing page does not process payments or store account credentials. The optional Google Sign-In dialog is purely informational—access activation and verification happen directly inside your Telegram chat with <strong class="text-ink">@Amazon_helium10</strong>.</p>
+        <p>This landing page does not process payments or store account credentials. Access activation and verification happen directly inside your Telegram chat with <strong class="text-ink">@Amazon_helium10</strong>.</p>
         <p>Only the minimal communication details you choose to share on Telegram are used to verify your payment and guide your Chrome Xray setup.</p>
       </div>
       <div class="px-6 py-3.5 bg-alabaster border-t border-slate-200 flex justify-end">
@@ -1918,24 +1837,6 @@
           setMobileMenu(false);
         }
       });
-
-      // ----- Interactive Google Sign-In Modal Form -----
-      const googleForm = document.getElementById('google-signin-form');
-      const googleFeedback = document.getElementById('google-signin-feedback');
-      const googleEmail = document.getElementById('google-email-input');
-
-      if (googleForm && googleFeedback) {
-        googleForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const email = (googleEmail.value || '').trim();
-          if (email) {
-            googleFeedback.textContent = `Noted (${email}). Access is activated manually on Telegram—click "Go to Telegram" below to confirm your slot.`;
-          } else {
-            googleFeedback.textContent = 'Got it! Because slots are limited to 15 active users, please complete activation manually on Telegram using the button below.';
-          }
-          googleFeedback.classList.remove('hidden');
-        });
-      }
 
       // ----- Interactive Xray Sync Rules Tabs -----
       const syncTabs = document.querySelectorAll('.sync-tab');
